@@ -81,6 +81,8 @@ jobs:
           {
             echo '**Install (Azahar):** copy `code.ips` to `load/mods/0004000000126300/exefs/code.ips` in the Azahar user folder and load the save from the title screen.'
             echo
+            echo "**Circle Pad Pro must be turned on in the game's options, or the right stick won't do anything.**"
+            echo
             echo 'Save states made with an earlier version keep running that version. Make new ones after updating.'
             echo
             echo '## Changes'

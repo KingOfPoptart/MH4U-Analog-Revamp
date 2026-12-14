@@ -2,6 +2,8 @@
 
 Real analog camera control for the right stick in **Monster Hunter 4 Ultimate (USA, update v1.1)**, with an in-game settings page.
 
+**Circle Pad Pro must be turned on in the game's options, or the right stick won't do anything.**
+
 ![Camera following the right stick: half tilt, full tilt, diagonal](assets/camera.gif)
 
 *The circle shows the stick position: half tilt, full tilt, diagonals.*
