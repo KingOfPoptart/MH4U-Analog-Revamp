@@ -58,6 +58,8 @@ The result is `build/code.ips`. `--no-code-check` builds without the game code, 
 
 GitHub Actions builds every push. When a push to `main` changes `code.ips`, it is published as a new release with the next patch version (v1.0.1, v1.0.2, ...). For a minor or major version, run the *Build and release* workflow by hand.
 
+Each release is also uploaded to Nexus Mods when the repository has the secret `NEXUSMODS_API_KEY` and the variables `NEXUS_FILE_ID` and `NEXUS_MOD_ID` (for the changelog).
+
 The workflow has no game code, so it cannot check the patched instructions. Run the local build with `--code` after changing a `hooks.txt`, and test in the game before pushing to `main`.
 
 ## How it works
