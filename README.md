@@ -34,7 +34,7 @@ START menu, last page, **Camera** (left from page 1). Down or A enters the list,
 
 Requires the USA version with update v1.1 installed, and **Circle Pad Pro** set to on in the game's options.
 
-1. Download `code.ips` from the [releases page](https://github.com/KingOfPoptart/MH4U-Analog-Revamp/releases/latest).
+1. Download `code.ips` from the [releases page](https://github.com/KingOfPoptart/MH4U-Analog-Revamp/releases/latest), or the zip from [Nexus Mods](https://www.nexusmods.com/monsterhunter4ultimate3ds/mods/18).
 2. Copy it to `load/mods/0004000000126300/exefs/code.ips` in the Azahar user folder. (On the PC: right-click the game, *Open Mods Location*.)
 3. Start the game normally and load the save from the title screen.
 

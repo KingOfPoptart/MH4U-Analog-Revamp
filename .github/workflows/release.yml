@@ -123,5 +123,6 @@ jobs:
           version: ${{ steps.zip.outputs.version }}
           archive_existing_version: true
           update_mod_version: true
+          primary_mod_manager_download: true
           mod_id: ${{ vars.NEXUS_MOD_ID }}
           changelog: ${{ vars.NEXUS_MOD_ID != '' && needs.release.outputs.changes || '' }}
