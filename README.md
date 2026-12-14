@@ -34,7 +34,7 @@ START menu, last page, **Camera** (left from page 1). Down or A enters the list,
 
 Requires the USA version with update v1.1 installed, and **Circle Pad Pro** set to on in the game's options.
 
-1. Download `code.ips` from the releases page.
+1. Download `code.ips` from the [releases page](https://github.com/KingOfPoptart/MH4U-Analog-Revamp/releases/latest).
 2. Copy it to `load/mods/0004000000126300/exefs/code.ips` in the Azahar user folder. (On the PC: right-click the game, *Open Mods Location*.)
 3. Start the game normally and load the save from the title screen.
 
@@ -67,3 +67,5 @@ The patch adds code to unused space at the end of `.text` and to duplicate libra
 Source: `src/camera` (camera and aiming), `src/menu` (settings page and storage), `src/common.h` (settings structure).
 
 This repository contains no game code or data. Monster Hunter is a trademark of CAPCOM; this project is not affiliated with it.
+
+Licensed under the [MIT License](LICENSE).
