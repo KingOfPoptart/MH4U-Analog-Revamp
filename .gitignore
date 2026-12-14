@@ -1,0 +1,7 @@
+build/
+__pycache__/
+*.pyc
+*.bin
+*.3ds
+*.cia
+*.3gx

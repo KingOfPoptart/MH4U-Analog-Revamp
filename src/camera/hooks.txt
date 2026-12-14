@@ -1,0 +1,9 @@
+# address  original  action
+bfcfd8   e92d47f0  b camera_input
+# right stick: keep the inner clamp written by camera_input() (the library resets it to 40)
+485714   eb0000dc  word e1a00000
+# right stick: normalise with the right stick's own clamp range, not the left one's
+5b8554   e2850f8a  word e2850f81
+5b8560   e2850f8a  word e2850f81
+b20cac e59d005c b    aim_hook         # end of the aiming code
+b2060c ea0001c6 word ea0001a6         # run the hook for tilts below the digital threshold too
