@@ -40,11 +40,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--code", default=os.environ.get("MH4U_CODE"))
     ap.add_argument("--gcc", default=os.environ.get("ARM_GCC") or shutil.which("arm-none-eabi-gcc"))
+    ap.add_argument("--no-code-check", action="store_true",
+                    help="build without the game code; hooked words are not checked")
     ap.add_argument("--parts", default="camera,menu")
     a = ap.parse_args()
-    if not a.code or not a.gcc:
+    if not a.gcc or not (a.code or a.no_code_check):
         sys.exit("need --code (or MH4U_CODE) and --gcc (or ARM_GCC)")
-    code = Path(a.code).read_bytes()
+    code = None if a.no_code_check else Path(a.code).read_bytes()
     word = lambda x: struct.unpack_from("<I", code, x - BASE)[0]
     out = ROOT / "build"
     out.mkdir(exist_ok=True)
@@ -88,7 +90,7 @@ def main():
             recs.append((va, raw[off:off + fs]))
             print(f"  segment {va:08x} +{fs:#x}")
     for addr, orig, kind, val in hooks:
-        if word(addr) != orig:
+        if code and word(addr) != orig:
             sys.exit(f"{addr:x}: expected {orig:08x}, game has {word(addr):08x} (wrong version?)")
         new = int(val, 16) if kind == "word" else branch(addr, syms[val], kind == "bl")
         recs.append((addr, struct.pack("<I", new)))

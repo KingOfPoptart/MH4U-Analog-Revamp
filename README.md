@@ -52,7 +52,13 @@ Needs Python 3, `arm-none-eabi-gcc` (devkitARM) and the decompressed `code.bin` 
 python tools/build.py --code path/to/code.bin --gcc path/to/arm-none-eabi-gcc
 ```
 
-The result is `build/code.ips`. `tools/inject.py` writes the patch into a running game through Azahar's RPC server, for quick tests.
+The result is `build/code.ips`. `--no-code-check` builds without the game code, and without that check. `tools/inject.py` writes the patch into a running game through Azahar's RPC server, for quick tests.
+
+### Releases
+
+GitHub Actions builds every push. When a push to `main` changes `code.ips`, it is published as a new release with the next patch version (v1.0.1, v1.0.2, ...). For a minor or major version, run the *Build and release* workflow by hand.
+
+The workflow has no game code, so it cannot check the patched instructions. Run the local build with `--code` after changing a `hooks.txt`, and test in the game before pushing to `main`.
 
 ## How it works
 

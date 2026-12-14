@@ -1,0 +1,86 @@
+name: Build and release
+
+# Every push and pull request is built. On main, a release is published when
+# code.ips differs from the one in the latest release.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version part to increase (always publishes a release)
+        type: choice
+        options: [patch, minor, major]
+        default: minor
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Pinned: another compiler version produces a different code.ips.
+    container: devkitpro/devkitarm:20260610@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          gcc=/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
+          $gcc --version | head -n 1
+          python3 tools/build.py --no-code-check --gcc $gcc
+          sha256sum build/code.ips
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: code
+          path: build/code.ips
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: release
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BUMP: ${{ inputs.bump }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: code
+          path: new
+      - shell: bash
+        run: |
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "main has moved on; its own run handles the release." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          last=$(gh release view --json tagName --jq .tagName)
+          gh release download "$last" --pattern code.ips --dir old
+          if [ -z "$BUMP" ] && cmp -s old/code.ips new/code.ips; then
+            echo "code.ips is the same as in $last; nothing to release." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ $last =~ ^v([0-9]+)\.([0-9]+)(\.([0-9]+))?$ ]] || { echo "unexpected tag $last"; exit 1; }
+          major=${BASH_REMATCH[1]} minor=${BASH_REMATCH[2]} patch=${BASH_REMATCH[4]:-0}
+          case "${BUMP:-patch}" in
+            major) tag=v$((major + 1)).0.0 ;;
+            minor) tag=v$major.$((minor + 1)).0 ;;
+            patch) tag=v$major.$minor.$((patch + 1)) ;;
+          esac
+          {
+            echo '**Install (Azahar):** copy `code.ips` to `load/mods/0004000000126300/exefs/code.ips` in the Azahar user folder and load the save from the title screen.'
+            echo
+            echo 'Save states made with an earlier version keep running that version. Make new ones after updating.'
+            echo
+            echo '## Changes'
+            echo
+            gh api "repos/$GH_REPO/compare/$last...$GITHUB_SHA" --jq '.commits[].commit.message | split("\n")[0] | "- " + .'
+          } > notes.md
+          gh release create "$tag" new/code.ips --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md
+          echo "Released $tag" >> "$GITHUB_STEP_SUMMARY"
