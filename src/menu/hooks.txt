@@ -1,0 +1,10 @@
+# <addr> <original word> bl|b <symbol>   or   <addr> <original word> word <new word>
+# Not one of these words, nor the word after a plugin hook, is checked by MH4GMods.
+0062466c ebff2231 bl menu_update
+005ed430 eb00260b bl menu_input
+00608064 eb1e1140 bl menu_count
+# Caves: identical copies of std::map helpers; each first word jumps to a kept twin (README.md).
+00dc5b60 e92d03f0 word eafffd67
+00dc66e8 e92d03f0 word eafffa85
+00dcf318 e92d03f0 word eaffd779
+00dd9170 e92d03f0 word eaffafe3
