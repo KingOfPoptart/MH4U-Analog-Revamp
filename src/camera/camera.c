@@ -52,7 +52,7 @@ static float stick(float *x, float *y) {
     *y = (float)*(volatile s32 *)(pad + PAD_RY) * (1.0f / 32767.0f);
     float m = fsqrt(*x * *x + *y * *y);
     if (m < 0.001f) return 0;
-    // Undo the library's rescaling, then apply our own radial dead zone.
+    // Undo the library's rescaling, then apply a radial dead zone.
     float raw = (RAW_MIN + m * (RAW_MAX - RAW_MIN)) * (1.0f / RAW_MAX);
     float dz = (float)c->deadzone * 0.01f;
     float r = (raw - dz) / (0.97f - dz);

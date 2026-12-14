@@ -55,7 +55,7 @@ word of a copy is replaced by a branch to an identical twin; the rest of that co
 
 Checked for each copy: every instruction and branch target equals the twin's; no branch, literal load or
 pointer (game or plugin image) reaches its interior; it is entered only by `bl` to the first word; no word
-is verified by the plugin. Script: `work/menu/dupproof.py`.
+is verified by the plugin.
 
 Same proof, unused: `0xDD09C0 0xDD4934 0xDD9B88 0xDDC6D8 0xDDE7AC 0xDDF42C`, twin `0xDC7CA4`,
 1624 bytes each after the first word.

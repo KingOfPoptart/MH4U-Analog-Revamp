@@ -1,14 +1,16 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
-
 # MH4U Analog Revamp
 
 Real analog camera control for the right stick in **Monster Hunter 4 Ultimate (USA, update v1.1)**, with an in-game settings page.
+
+![Camera following the right stick: half tilt, full tilt, diagonal](assets/camera.gif)
+
+*The circle shows the stick position: half tilt, full tilt, diagonals.*
 
 The game supports a right stick (Circle Pad Pro, New 3DS C-stick, or the right stick of an emulator), but treats it as a D-pad: no reaction up to about half tilt, then one fixed speed, along one axis at a time. With this patch:
 
 - turn speed follows how far the stick is tilted, in any direction (360°)
 - the camera starts and stops with the stick, without the slow ramp up and drift
-- bowgun and bow reticles are analog too
+- aiming is analog too (checked with a bowgun; the bow has not been tested separately)
 - the D-pad, L button recentring, target camera and touch panel camera work as before
 - the village camera stays fixed, as in the original game
 
@@ -25,6 +27,8 @@ START menu, last page, **Camera** (left from page 1). Down or A enters the list,
 | Deadzone | 0 to 50 % | 10 % |
 | Stick Curve | linear, soft, softer: finer control near the centre | soft |
 | Smoothing | 0 (none) to 3 (original easing) | 1 |
+
+<img src="assets/settings.png" width="440" alt="Camera page in the START menu"> <img src="assets/aiming.png" width="440" alt="Bowgun aiming">
 
 ## Install (Azahar)
 
